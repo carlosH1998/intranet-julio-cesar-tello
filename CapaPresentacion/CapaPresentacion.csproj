@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<OutputType>WinExe</OutputType>
+	<TargetFramework>net48</TargetFramework>
+	<RootNamespace>CapaPresentacion</RootNamespace>
+	<AssemblyName>CapaPresentacion</AssemblyName>
+	<UseWindowsForms>true</UseWindowsForms>
+	<AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+	<LangVersion>7.3</LangVersion>
+	<StartupObject>CapaPresentacion.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+	<PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1652.0" />
+  </ItemGroup>
+  <ItemGroup>
+	<ProjectReference Include="..\CapaEntidad\CapaEntidad.csproj" />
+	<ProjectReference Include="..\CapaNegocios\CapaNegocios.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+	<None Include="App.config" />
+	<None Update="RegistroEvaluacion.rdlc">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+	<None Update="Resources\LogoPeru.jpeg">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+	<None Update="Resources\LogoDrelm.png">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+	<None Update="Resources\LogoInstituto.png">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+	<None Update="Reportes\ReporteGeneral.rdlc">
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+  </ItemGroup>
+</Project>

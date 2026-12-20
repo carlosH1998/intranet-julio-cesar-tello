@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+	<DataSource Name="LocalDataSource">
+	  <ConnectionProperties>
+		<DataProvider>System.Data.DataSet</DataProvider>
+		<ConnectString>Local report data</ConnectString>
+	  </ConnectionProperties>
+	  <rd:DataSourceID>c1682de3-4ba3-47fc-9c2c-031f8a5a80c1</rd:DataSourceID>
+	</DataSource>
+  </DataSources>
+  <DataSets>
+	<DataSet Name="ReporteGeneralDataSet">
+	  <Fields>
+		<Field Name="CodigoEstudiante"><DataField>CodigoEstudiante</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+		<Field Name="NombreCompleto"><DataField>NombreCompleto</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+		<Field Name="UnidadCodigo"><DataField>UnidadCodigo</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+		<Field Name="Unidad"><DataField>Unidad</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+		<Field Name="NotaFinal"><DataField>NotaFinal</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+		<Field Name="Faltas"><DataField>Faltas</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+		<Field Name="EstadoFinal"><DataField>EstadoFinal</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+	  </Fields>
+	  <Query>
+		<DataSourceName>LocalDataSource</DataSourceName>
+		<CommandText></CommandText>
+	  </Query>
+	</DataSet>
+  </DataSets>
+  <ReportSections>
+	<ReportSection>
+	  <Body>
+		<ReportItems>
+		  <Image Name="imgLogo">
+			<Source>External</Source>
+			<Value>=Parameters!RutaLogo.Value</Value>
+			<Sizing>FitProportional</Sizing>
+			<Top>0.08in</Top><Left>0.08in</Left><Height>0.65in</Height><Width>0.65in</Width>
+			<Visibility><Hidden>=String.IsNullOrEmpty(Parameters!RutaLogo.Value)</Hidden></Visibility>
+			<Style />
+		  </Image>
+		  <Textbox Name="txtNombreInstituto">
+			<CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+			<Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!NombreInstituto.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
+			<Top>0.08in</Top><Left>0.82in</Left><Height>0.28in</Height><Width>6.45in</Width>
+			<Style><TextAlign>Center</TextAlign><VerticalAlign>Middle</VerticalAlign></Style>
+		  </Textbox>
+		  <Textbox Name="txtSubtituloInstituto">
+			<CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+			<Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!SubtituloInstituto.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
+			<Top>0.38in</Top><Left>0.82in</Left><Height>0.24in</Height><Width>6.45in</Width>
+			<Style><TextAlign>Center</TextAlign><VerticalAlign>Middle</VerticalAlign></Style>
+		  </Textbox>
+		  <Textbox Name="txtTituloReporte">
+			<CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+			<Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!TituloReporte.Value &amp; " - " &amp; Parameters!TipoReporte.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>13pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
+			<Top>0.72in</Top><Left>0.08in</Left><Height>0.32in</Height><Width>7.19in</Width>
+			<Style><TextAlign>Center</TextAlign><VerticalAlign>Middle</VerticalAlign></Style>
+		  </Textbox>
+		  <Tablix Name="tablixReporte">
+			<TablixBody>
+			  <TablixColumns>
+				<TablixColumn><Width>0.75in</Width></TablixColumn>
+				<TablixColumn><Width>1.45in</Width></TablixColumn>
+				<TablixColumn><Width>0.78in</Width></TablixColumn>
+				<TablixColumn><Width>1.75in</Width></TablixColumn>
+				<TablixColumn><Width>0.62in</Width></TablixColumn>
+				<TablixColumn><Width>0.55in</Width></TablixColumn>
+				<TablixColumn><Width>1.29in</Width></TablixColumn>
+			  </TablixColumns>
+			  <TablixRows>
+				<TablixRow>
+				  <Height>0.36in</Height>
+				  <TablixCells>
+					<TablixCell><CellContents><Textbox Name="hdrCodigo"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Código</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><BackgroundColor>#0F2C59</BackgroundColor><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="hdrEstudiante"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Estudiante</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><BackgroundColor>#0F2C59</BackgroundColor><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="hdrUnidadCodigo"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Cod. unidad</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><BackgroundColor>#0F2C59</BackgroundColor><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="hdrUnidad"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Unidad didáctica</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><BackgroundColor>#0F2C59</BackgroundColor><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="hdrNota"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Nota</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Visibility><Hidden>=Parameters!TipoReporte.Value = "Asistencia"</Hidden></Visibility><Style><BackgroundColor>#0F2C59</BackgroundColor><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="hdrFaltas"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Faltas</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><BackgroundColor>#0F2C59</BackgroundColor><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><TextAlign>Center</TextAlign></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="hdrEstado"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Estado</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><BackgroundColor>#0F2C59</BackgroundColor><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+				  </TablixCells>
+				</TablixRow>
+				<TablixRow>
+				  <Height>0.30in</Height>
+				  <TablixCells>
+					<TablixCell><CellContents><Textbox Name="valCodigo"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!CodigoEstudiante.Value</Value><Style /></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="valEstudiante"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!NombreCompleto.Value</Value><Style /></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="valUnidadCodigo"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!UnidadCodigo.Value</Value><Style /></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="valUnidad"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Unidad.Value</Value><Style /></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="valNota"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!NotaFinal.Value</Value><Style /></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Visibility><Hidden>=Parameters!TipoReporte.Value = "Asistencia"</Hidden></Visibility><Style><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><TextAlign>Center</TextAlign></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="valFaltas"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Faltas.Value</Value><Style /></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><TextAlign>Center</TextAlign></Style></Textbox></CellContents></TablixCell>
+					<TablixCell><CellContents><Textbox Name="valEstado"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!EstadoFinal.Value</Value><Style /></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+				  </TablixCells>
+				</TablixRow>
+			  </TablixRows>
+			</TablixBody>
+			<TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
+			<TablixRowHierarchy><TablixMembers><TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage><KeepTogether>true</KeepTogether></TablixMember><TablixMember><Group Name="Details" /></TablixMember></TablixMembers></TablixRowHierarchy>
+			<DataSetName>ReporteGeneralDataSet</DataSetName>
+			<Top>1.15in</Top><Left>0.08in</Left><Height>0.66in</Height><Width>7.19in</Width>
+			<Style><Border><Style>Solid</Style></Border></Style>
+		  </Tablix>
+		</ReportItems>
+		<Height>2.0in</Height>
+		<Style />
+	  </Body>
+	  <Width>7.35in</Width>
+      <Page>
+        <PageFooter><Height>0.25in</Height><PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage><ReportItems><Textbox Name="txtFecha"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(Now(), "dd/MM/yyyy HH:mm")</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>0.04in</Top><Left>0.08in</Left><Height>0.18in</Height><Width>7.19in</Width><Style><TextAlign>Right</TextAlign></Style></Textbox></ReportItems></PageFooter>
+		<PageHeight>11.7in</PageHeight><PageWidth>8.3in</PageWidth>
+		<LeftMargin>0.45in</LeftMargin><RightMargin>0.45in</RightMargin><TopMargin>0.45in</TopMargin><BottomMargin>0.45in</BottomMargin>
+		<Style />
+	  </Page>
+	</ReportSection>
+  </ReportSections>
+  <ReportParameters>
+	<ReportParameter Name="NombreInstituto"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>NombreInstituto</Prompt></ReportParameter>
+	<ReportParameter Name="SubtituloInstituto"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>SubtituloInstituto</Prompt></ReportParameter>
+	<ReportParameter Name="TituloReporte"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>TituloReporte</Prompt></ReportParameter>
+	<ReportParameter Name="TipoReporte"><DataType>String</DataType><Prompt>TipoReporte</Prompt></ReportParameter>
+	<ReportParameter Name="RutaLogo"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>RutaLogo</Prompt></ReportParameter>
+  </ReportParameters>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>8eab116c-55e7-4e56-943d-60e52b68326f</rd:ReportID>
+</Report>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<TargetFramework>net48</TargetFramework>
+	<RootNamespace>CapaNegocios</RootNamespace>
+	<AssemblyName>CapaNegocios</AssemblyName>
+	<LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+	<ProjectReference Include="..\CapaEntidad\CapaEntidad.csproj" />
+	<ProjectReference Include="..\CapaDatos\CapaDatos.csproj" />
+  </ItemGroup>
+</Project>
