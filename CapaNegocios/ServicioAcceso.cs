@@ -277,8 +277,7 @@ namespace CapaNegocios
                     Guid? tokenId = seguridadDatos.CrearTokenRecuperacion(cuenta.UsuarioId, hash, salt);
                     if (tokenId.HasValue)
                     {
-                        seguridadDatos.EncolarCorreo(cuenta.Correo, "Código para recuperar su acceso", "Su código de verificación es: " + codigo + Environment.NewLine +
-                            "Vence en 15 minutos. Si no solicitó este código, ignore este mensaje.");
+                        seguridadDatos.EncolarCorreo(cuenta.Correo, "Código para recuperar su acceso", PlantillaCorreo.CodigoRecuperacion(codigo, 15));
                         correoDespachador.ProcesarPendientes(seguridadDatos);
                     }
                     return tokenId;
@@ -330,8 +329,7 @@ namespace CapaNegocios
                     if (cuenta != null && !string.IsNullOrWhiteSpace(cuenta.Correo))
                     {
                         seguridadDatos.EncolarCorreo(cuenta.Correo, "Recordatorio de usuario institucional",
-                            "Su usuario institucional es: " + cuenta.CodigoInstitucional + Environment.NewLine +
-                            "Si no solicitó este mensaje, comuníquese con el Administrador.");
+                            PlantillaCorreo.RecordatorioUsuario(cuenta.CodigoInstitucional));
                         correoDespachador.ProcesarPendientes(seguridadDatos);
                     }
                 }

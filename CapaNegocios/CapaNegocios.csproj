@@ -9,5 +9,6 @@
 	<ProjectReference Include="..\CapaEntidad\CapaEntidad.csproj" />
 	<ProjectReference Include="..\CapaDatos\CapaDatos.csproj" />
 	<Reference Include="System.Configuration" />
+	<EmbeddedResource Include="Resources\logo-jct.png" LogicalName="CapaNegocios.Resources.logo-jct.png" />
   </ItemGroup>
 </Project>

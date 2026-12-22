@@ -1,0 +1,91 @@
+En el archivo RAR Aasd-clave
+AY LAS CREDENCIALES  PARA QUE EL APP PUEDA ENVIAR CORREOS DE RECUPERACION PARA ABRIR ESTE ARCHIVO PIDE CLAVE QUE COMPARTO POR INTERNO EN EL TXT =clave rar
+YA QUE ESAS CLAVES POR SEGURIDAD NO ESTARAN EN EL CODIGO 
+NI EN EL APP YA QUE COMPROMETEN MI CORREO PERSONAL ESTA ES LA GUIA COMPLETA PARA CONFIGURARLO
+================================================================
+CONFIGURACION DE CORREO SMTP (OTP / RECUPERACION DE ACCESO)
+Proyecto: SistemaAcademicoJCT
+================================================================
+
+IMPORTANTE DE SEGURIDAD:
+Por buenas practicas de Git, ni el correo remitente personal ni
+la contrasena se escriben en App.config ni en CorreoDespachador.cs.
+Cada colaborador debe configurar sus propias credenciales en las
+Variables de entorno de Windows de su computadora.
+
+----------------------------------------------------------------
+1. REQUISITOS PREVIOS (SI USAS GMAIL / GOOGLE WORKSPACE)
+----------------------------------------------------------------
+1. Entra a tu cuenta de Google -> Seguridad.
+2. Activa la "Verificacion en 2 pasos".
+3. Ve a: https://myaccount.google.com/apppasswords
+   (o busca "Contrasenas de aplicacion" en Seguridad).
+4. Crea una nueva clave con el nombre "Intranet JCT".
+5. Copia las 16 letras generadas SIN espacios.
+   (NO uses tu contrasena normal de correo, no funcionara).
+
+----------------------------------------------------------------
+2. CONFIGURAR VARIABLES DE ENTORNO EN WINDOWS
+----------------------------------------------------------------
+1. Presiona la tecla Windows y escribe:
+   "Editar las variables de entorno del sistema"
+2. Haz clic en el boton "Variables de entorno...".
+3. En la seccion superior ("Variables de usuario"), pulsa "Nueva..."
+   y crea estas DOS variables exactamente con estos nombres:
+
+   Variable 1:
+     Nombre: INTRANET_SMTP_USER
+     Valor : tu_correo@gmail.com
+
+   Variable 2:
+     Nombre: INTRANET_SMTP_PASSWORD
+     Valor : tus16letrassinespacios
+
+4. Pulsa "Aceptar" en todas las ventanas.
+5. CIERRA Y VUELVE A ABRIR Visual Studio (obligatorio para que
+   reconozca las variables nuevas).
+
+----------------------------------------------------------------
+3. VERIFICAR CONFIGURACION OPCIONAL (SOLO SI NO USAS GMAIL)
+----------------------------------------------------------------
+El archivo CapaPresentacion/App.config ya viene listo para Gmail
+(smtp.gmail.com, puerto 587, SSL true).
+
+Si en tu PC quieres probar con otro proveedor SIN editar App.config,
+puedes crear estas variables de usuario opcionales en Windows:
+  - INTRANET_SMTP_HOST (ej. smtp.tuproveedor.com)
+  - INTRANET_SMTP_PORT (ej. 587)
+  - INTRANET_SMTP_SSL  (true o false)
+  - INTRANET_SMTP_FROM (si el remitente es distinto a INTRANET_SMTP_USER)
+
+----------------------------------------------------------------
+4. COMO PROBAR QUE FUNCIONA
+----------------------------------------------------------------
+1. Verifica en tu base de datos local (SistemaAcademicoJCT) que
+   existan las politicas:
+     - Notificacion_ReintentosMax (numero entre 1 y 255)
+     - Notificacion_EsperaMinutos (ej. 1,5,15)
+2. Compila la solucion en Visual Studio (Ctrl + Shift + B).
+3. Ejecuta el sistema y entra a "Recuperar acceso" (FormRecuperarAcceso).
+4. Solicita un codigo para un usuario de prueba con un correo real
+   al que tengas acceso.
+5. Revisa la bandeja de entrada (y la carpeta Spam/No deseado).
+6. Confirma en SQL Server que el registro en la cola de correos
+   paso a estado enviado.
+
+----------------------------------------------------------------
+5. SOLUCION RAPIDA DE PROBLEMAS
+----------------------------------------------------------------
+* No envia y tampoco sale error en SQL Server:
+  - Falta alguna variable o no reiniciaste Visual Studio.
+  - Verifica que no haya espacios al inicio/final en los nombres
+    de las variables.
+  - Mientras depuras, puedes evaluar:
+    CorreoDespachador.DiagnosticarConfiguracion()
+    (devuelve null si todo esta listo, o indica exactamente que falta).
+
+* En SQL Server sale "No se pudo entregar el correo (SmtpException: ...)":
+  - Revisa que INTRANET_SMTP_PASSWORD sea una clave de aplicacion
+    de 16 letras sin espacios (no tu clave normal).
+  - Revisa tu conexion a internet o firewall/antivirus en el puerto 587.
+================================================================
