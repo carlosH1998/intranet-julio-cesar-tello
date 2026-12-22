@@ -43,7 +43,8 @@ namespace CapaNegocios
 
                 if (!autenticado)
                 {
-                    if (string.Equals(credenciales.PasswordAlgoritmo, "SHA2-256", StringComparison.Ordinal))
+                    if (string.Equals(credenciales.PasswordAlgoritmo, "SHA2-256", StringComparison.Ordinal)
+                        || string.Equals(credenciales.PasswordAlgoritmo, "SHA2-256-UTF8-SALT", StringComparison.Ordinal))
                     {
                         PasswordHasher.PerformDummyVerification(contrasena);
                     }
@@ -100,9 +101,9 @@ namespace CapaNegocios
             }
         }
 
-        public List<ReporteGeneral> ObtenerReporteGeneral()
+        public List<ReporteGeneral> ObtenerReporteGeneral(Guid usuarioId, string rol)
         {
-            return reporteGeneralDatos.ObtenerTodos();
+            return reporteGeneralDatos.ObtenerTodos(usuarioId, rol);
         }
 
         public List<SeccionReporte> ObtenerSeccionesReporte()

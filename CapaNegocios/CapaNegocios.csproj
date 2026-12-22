@@ -8,5 +8,6 @@
   <ItemGroup>
 	<ProjectReference Include="..\CapaEntidad\CapaEntidad.csproj" />
 	<ProjectReference Include="..\CapaDatos\CapaDatos.csproj" />
+	<Reference Include="System.Configuration" />
   </ItemGroup>
 </Project>

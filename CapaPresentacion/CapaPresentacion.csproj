@@ -10,6 +10,12 @@
 	<StartupObject>CapaPresentacion.Program</StartupObject>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Resources\logo_jct.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\logo_jct.png" />
+  </ItemGroup>
+  <ItemGroup>
 	<PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1652.0" />
   </ItemGroup>
   <ItemGroup>

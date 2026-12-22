@@ -8,7 +8,7 @@ namespace CapaDatos
 {
     public class ReporteGeneralDatos
     {
-        public List<ReporteGeneral> ObtenerTodos()
+        public List<ReporteGeneral> ObtenerTodos(Guid usuarioId, string rol)
         {
             List<ReporteGeneral> reporte = new List<ReporteGeneral>();
 
@@ -16,6 +16,9 @@ namespace CapaDatos
             using (SqlCommand comando = new SqlCommand("dbo.sp_ReporteGeneral", conexion))
             {
                 comando.CommandType = CommandType.StoredProcedure;
+                comando.Parameters.Add("@SoloActivos", SqlDbType.Bit).Value = true;
+                comando.Parameters.Add("@UsuarioId", SqlDbType.UniqueIdentifier).Value = usuarioId;
+                comando.Parameters.Add("@Rol", SqlDbType.NVarChar, 50).Value = rol;
 
                 conexion.Open();
 

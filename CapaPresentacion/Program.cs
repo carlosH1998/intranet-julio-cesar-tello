@@ -10,7 +10,16 @@ namespace CapaPresentacion
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FormPrincipal());
+
+            using (FormLogin formularioLogin = new FormLogin())
+            {
+                if (formularioLogin.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+
+                Application.Run(new FormPrincipal(formularioLogin.UsuarioAutenticado));
+            }
         }
     }
 }

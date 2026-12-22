@@ -16,6 +16,7 @@ namespace CapaPresentacion
         private readonly ServicioAcademico servicio = new ServicioAcademico();
         private readonly ServicioAcademico servicioParametros = new ServicioAcademico();
         private readonly bool esReporteAsistencia;
+        private readonly UsuarioSesion usuario;
         private List<ReporteGeneral> filas = new List<ReporteGeneral>();
         private ParametrosInstituto parametrosInstituto;
 
@@ -25,9 +26,15 @@ namespace CapaPresentacion
             public string Nombre { get; set; }
         }
 
-        public FormReporteGeneral(bool esReporteAsistencia)
+        public FormReporteGeneral(bool esReporteAsistencia, UsuarioSesion usuario)
         {
+            if (usuario == null)
+            {
+                throw new ArgumentNullException(nameof(usuario));
+            }
+
             InitializeComponent();
+            this.usuario = usuario;
             this.esReporteAsistencia = esReporteAsistencia;
             Text = esReporteAsistencia ? "Registro de evaluación y asistencia" : "Registro de evaluación y notas";
             lblTitulo.Text = Text;
@@ -71,7 +78,7 @@ namespace CapaPresentacion
 
             try
             {
-                filas = servicio.ObtenerReporteGeneral();
+                filas = servicio.ObtenerReporteGeneral(usuario.UsuarioId, usuario.Rol);
                 CargarUnidades();
                 MostrarFilasSeleccionadas();
             }
