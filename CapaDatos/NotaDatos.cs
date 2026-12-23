@@ -4,10 +4,14 @@ namespace CapaDatos
 {
     public class NotaDatos
     {
-        // No existe un procedimiento almacenado para guardar nota y faltas.
-        // El metodo queda vacio para no improvisar INSERT/UPDATE directos.
+        // Este método no tiene un procedimiento almacenado de respaldo.
+        // Se lanza NotImplementedException para que cualquier llamada falle
+        // de forma visible en lugar de silenciar la operación.
         public void GuardarNotaYFaltas(Guid matriculaId, decimal? nota, int? faltas)
         {
+            throw new NotImplementedException(
+                "GuardarNotaYFaltas no está implementado. " +
+                "Crear el SP correspondiente o usar RegistroNotasAsistenciaDatos.GuardarNotas.");
         }
     }
 }

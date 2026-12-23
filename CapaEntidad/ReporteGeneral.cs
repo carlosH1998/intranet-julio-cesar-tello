@@ -31,9 +31,12 @@ namespace CapaEntidad
         {
             get
             {
-                string nombres = Nombres ?? string.Empty;
-                string apellidos = Apellidos ?? string.Empty;
-                return (nombres + " " + apellidos).Trim();
+                // Formato oficial MINEDU: APELLIDOS, Nombres
+                string ap = (Apellidos ?? string.Empty).Trim().ToUpperInvariant();
+                string nm = (Nombres   ?? string.Empty).Trim();
+                if (string.IsNullOrEmpty(ap)) return nm;
+                if (string.IsNullOrEmpty(nm)) return ap;
+                return ap + ", " + nm;
             }
         }
     }

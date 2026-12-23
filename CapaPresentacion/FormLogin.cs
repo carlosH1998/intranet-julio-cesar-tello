@@ -571,7 +571,6 @@ namespace CapaPresentacion
             {
                 string nombre = await servicio.ObtenerInstitucionNombreAsync();
                 if (!string.IsNullOrWhiteSpace(nombre)) lblInstitucion.Text = nombre;
-                await servicio.DespacharCorreosAsync();
             }
             catch (SqlException ex)
             {
@@ -581,6 +580,13 @@ namespace CapaPresentacion
             {
                 RegistroErrores.Registrar(ex);
             }
+            // Despachar correos en segundo plano sin bloquear la UI ni propagar excepciones al usuario
+            _ = Task.Run(() => servicio.DespacharCorreosAsync())
+                    .ContinueWith(t =>
+                    {
+                        if (t.Exception != null)
+                            RegistroErrores.Registrar(t.Exception.InnerException ?? t.Exception);
+                    }, System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
         }
 
         private async void btnIngresar_Click(object sender, EventArgs e)

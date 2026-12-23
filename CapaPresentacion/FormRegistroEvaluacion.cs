@@ -87,6 +87,8 @@ namespace CapaPresentacion
                 lblAviso.Text = secciones.Count == 0
                     ? "No hay secciones activas disponibles."
                     : "El PDF incluirá notas e inasistencias existentes para la sección seleccionada.";
+                // Mostrar conteo preventivo al cambiar selección
+                comboSeccion.SelectedIndexChanged += (s2, e2) => ActualizarInfoSeccion();
             }
             catch (SqlException ex)
             {
@@ -331,6 +333,24 @@ namespace CapaPresentacion
             reporte.SetParameters(parametros);
         }
 
+        private void ActualizarInfoSeccion()
+        {
+            SeccionReporte seccion = comboSeccion.SelectedItem as SeccionReporte;
+            if (seccion == null) return;
+            try
+            {
+                List<RegistroEvaluacion> registros = servicio.ObtenerRegistroEvaluacion(seccion.Id);
+                int total = registros.Count;
+                if (total == 0)
+                    lblAviso.Text = "La sección seleccionada no tiene matrículas activas.";
+                else if (total > 40)
+                    lblAviso.Text = $"⚠  Esta sección tiene {total} alumnos. El formato PDF admite máximo 40; no se podrá generar el acta.";
+                else
+                    lblAviso.Text = $"✔  {total} alumno(s) matriculados. El PDF puede generarse correctamente.";
+            }
+            catch { /* silenciar: el error se mostrará al intentar generar */ }
+        }
+
         private void MostrarError(string mensaje)
         {
             lblAviso.Text = mensaje;
@@ -361,16 +381,9 @@ namespace CapaPresentacion
             }
         }
 
-        private void InitializeComponent()
-        {
-            this.SuspendLayout();
-            // 
-            // FormRegistroEvaluacion
-            // 
-            this.ClientSize = new System.Drawing.Size(667, 458);
-            this.Name = "FormRegistroEvaluacion";
-            this.ResumeLayout(false);
-
-        }
+        // InitializeComponent eliminado: este formulario construye su UI
+        // íntegramente en el constructor y no usa el designer de WinForms.
+        // El método generado por el designer sobreescribía ClientSize y
+        // causaba que la ventana se abriera con un tamaño incorrecto.
     }
 }

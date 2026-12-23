@@ -14,7 +14,7 @@ namespace CapaPresentacion
     public partial class FormReporteGeneral : Form
     {
         private readonly ServicioAcademico servicio = new ServicioAcademico();
-        private readonly ServicioAcademico servicioParametros = new ServicioAcademico();
+        // servicioParametros eliminado — era una segunda instancia idéntica innecesaria.
         private readonly bool esReporteAsistencia;
         private readonly UsuarioSesion usuario;
         private List<ReporteGeneral> filas = new List<ReporteGeneral>();
@@ -46,10 +46,15 @@ namespace CapaPresentacion
         {
             try
             {
-                parametrosInstituto = servicioParametros.ObtenerParametrosInstituto();
+                parametrosInstituto = servicio.ObtenerParametrosInstituto();
                 lblNombreInstituto.Text = parametrosInstituto.NombreInstituto;
                 lblSubtituloInstituto.Text = parametrosInstituto.Subtitulo;
                 CargarReporte();
+            }
+            catch (SqlException ex)
+            {
+                RegistroErrores.Registrar(ex);
+                MostrarError("No se pudieron leer los datos institucionales desde la base de datos.");
             }
             catch (IOException ex)
             {

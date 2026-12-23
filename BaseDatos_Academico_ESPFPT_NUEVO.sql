@@ -955,8 +955,44 @@ CREATE TABLE [sis].[VerificacionesRestauracion](
 (
 	[Id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+ ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 
+GO
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [sis].[Institucion](
+	[Codigo] [varchar](20) COLLATE Modern_Spanish_100_CI_AI NOT NULL,
+	[Nombre] [nvarchar](200) COLLATE Modern_Spanish_100_CI_AI NOT NULL,
+	[Direccion] [nvarchar](300) COLLATE Modern_Spanish_100_CI_AI NOT NULL,
+	[Telefono] [nvarchar](100) COLLATE Modern_Spanish_100_CI_AI NOT NULL,
+	[Correo] [nvarchar](150) COLLATE Modern_Spanish_100_CI_AI NOT NULL,
+	[FechaRegistroUtc] [datetime2](3) NOT NULL CONSTRAINT [DF_Institucion_FechaRegistroUtc] DEFAULT (sysutcdatetime()),
+	[FechaModificacionUtc] [datetime2](3) NULL,
+ CONSTRAINT [PK_Institucion] PRIMARY KEY CLUSTERED
+ (
+	[Codigo] ASC
+ )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TRIGGER [sis].[TR_Institucion_FechaModificacion]
+ON [sis].[Institucion]
+AFTER UPDATE
+AS
+BEGIN
+	SET NOCOUNT ON;
+	IF TRIGGER_NESTLEVEL() > 1 RETURN;
+
+	UPDATE institucion
+	SET FechaModificacionUtc = SYSUTCDATETIME()
+	FROM [sis].[Institucion] AS institucion
+	INNER JOIN inserted AS nuevo ON nuevo.Codigo = institucion.Codigo;
+END;
 GO
 CREATE NONCLUSTERED INDEX [IX_Asig_AsignadaPorUsuario] ON [aca].[AsignacionesDocentes]
 (
@@ -2070,7 +2106,7 @@ INSERT INTO [aca].[ModulosFormativos] ([Id], [ProgramaId], [Codigo], [Nombre], [
 INSERT INTO [aca].[ModulosFormativos] ([Id], [ProgramaId], [Codigo], [Nombre], [Orden], [EstaActivo]) VALUES ('dd6abb24-b8fd-f111-957b-28cdc462cb4c', 'c76abb24-b8fd-f111-957b-28cdc462cb4c', N'MOD-03', N'Procesos Industriales de Soldadura', 3, 1);
 INSERT INTO [aca].[ModulosFormativos] ([Id], [ProgramaId], [Codigo], [Nombre], [Orden], [EstaActivo]) VALUES ('de6abb24-b8fd-f111-957b-28cdc462cb4c', 'c76abb24-b8fd-f111-957b-28cdc462cb4c', N'MOD-04', N'Matricería y Fundición', 4, 1);
 INSERT INTO [aca].[ModulosFormativos] ([Id], [ProgramaId], [Codigo], [Nombre], [Orden], [EstaActivo]) VALUES ('df6abb24-b8fd-f111-957b-28cdc462cb4c', 'c76abb24-b8fd-f111-957b-28cdc462cb4c', N'MOD-05', N'Automatización y Mantenimiento Industrial', 5, 1);
-INSERT INTO [aca].[ModulosFormativos] ([Id], [ProgramaId], [Codigo], [Nombre], [Orden], [EstaActivo]) VALUES ('ffa39c09-c79f-4600-8899-b2a9ef6cc57d', '380599d9-6d89-4370-8026-7f991d6014f1', N'MOD-001', N'Módulo Principal', 1, 1);
+INSERT INTO [aca].[ModulosFormativos] ([Id], [ProgramaId], [Codigo], [Nombre], [Orden], [EstaActivo]) VALUES ('ffa39c09-c79f-4600-8899-b2a9ef6cc57d', '380599d9-6d89-4370-8026-7f991d6014f1', N'MOD-001', N'Módulo Principal', 1, 0);
 GO
 GO
 INSERT INTO [aca].[Periodos] ([Id], [Nombre], [Estado], [FechaInicio], [FechaFin]) VALUES ('8e85c747-126a-4308-918e-e6a684efb154', N'2026-I', N'Abierto', CONVERT(date,N'2026-01-01',23), CONVERT(date,N'2026-07-31',23));
@@ -2086,7 +2122,7 @@ INSERT INTO [aca].[Programas] ([Id], [Codigo], [Nombre], [EstaActivo]) VALUES ('
 GO
 INSERT INTO [aca].[Secciones] ([Id], [UnidadDidacticaId], [PeriodoId], [Codigo], [CupoMaximo], [EstaActiva]) VALUES ('fba26d5e-8ce4-49f5-ad39-6b411535cecc', '70bfdc87-3d54-4789-b94b-58a857e4369e', '8e85c747-126a-4308-918e-e6a684efb154', N'A', 30, 0);
 GO
-INSERT INTO [aca].[UnidadesDidacticas] ([Id], [ModuloFormativoId], [Codigo], [Nombre], [Ciclo], [Creditos], [HorasTotales], [EstaActiva]) VALUES ('70bfdc87-3d54-4789-b94b-58a857e4369e', 'ffa39c09-c79f-4600-8899-b2a9ef6cc57d', N'UD-001', N'Unidad Principal', NULL, 3, 64, 1);
+INSERT INTO [aca].[UnidadesDidacticas] ([Id], [ModuloFormativoId], [Codigo], [Nombre], [Ciclo], [Creditos], [HorasTotales], [EstaActiva]) VALUES ('70bfdc87-3d54-4789-b94b-58a857e4369e', 'ffa39c09-c79f-4600-8899-b2a9ef6cc57d', N'UD-001', N'Unidad Principal', NULL, 3, 64, 0);
 GO
 INSERT INTO [asi].[Asistencias] ([Id], [SesionId], [MatriculaId], [Estado], [RegistradaPorUsuarioId], [FechaRegistroUtc]) VALUES ('dd0f7ac2-438b-4725-93d7-2290ddfde66b', '69e65149-0a82-474d-ab04-ccfb3a846edf', 'f4c0b057-91e2-4dec-874b-66ff0e01e44c', N'Presente', 'dc787fc8-7b48-458c-a971-f559b9990edb', CONVERT(datetime2,N'2026-10-29T17:41:34.7160000',126));
 GO
@@ -2407,6 +2443,86 @@ INSERT INTO [sis].[Politicas] ([Id], [Clave], [Valor], [TipoDato], [Descripcion]
 GO
 GO
 GO
+GO
+-- Código de local y dirección: https://www.deperu.com/educacion/instituto-educacion-superior/instituto-julio-cesar-tello-villa-el-salvador-8345
+-- Teléfonos y correo institucional: https://iestpjctello.edu.pe/contacto/
+INSERT INTO [sis].[Institucion] ([Codigo], [Nombre], [Direccion], [Telefono], [Correo], [FechaRegistroUtc], [FechaModificacionUtc])
+VALUES ('344106', N'Instituto de Educación Superior Tecnológico Público Julio César Tello', N'Av. Bolívar 100, Sector 3, Grupo 2, Villa El Salvador, Lima, Perú', N'(01) 287-3676 / (01) 287-8585 / (01) 287-9783', N'info@iestpjctello.edu.pe', SYSUTCDATETIME(), NULL);
+GO
+IF NOT EXISTS (SELECT 1 FROM [seg].[Roles] WHERE [Nombre] = N'Alumno')
+	INSERT INTO [seg].[Roles] ([Id], [Nombre], [Descripcion], [EsDelSistema]) VALUES ('4c6e0e98-25d0-f111-9518-28cdc462cb4c', N'Alumno', N'Consulta solo su información académica y su perfil.', 1);
+IF NOT EXISTS (SELECT 1 FROM [seg].[Roles] WHERE [Nombre] = N'Docente')
+	INSERT INTO [seg].[Roles] ([Id], [Nombre], [Descripcion], [EsDelSistema]) VALUES ('4d6e0e98-25d0-f111-9518-28cdc462cb4c', N'Docente', N'Registra notas y asistencia de sus secciones asignadas.', 1);
+IF NOT EXISTS (SELECT 1 FROM [seg].[Roles] WHERE [Nombre] = N'Administrador')
+	INSERT INTO [seg].[Roles] ([Id], [Nombre], [Descripcion], [EsDelSistema]) VALUES ('4f6e0e98-25d0-f111-9518-28cdc462cb4c', N'Administrador', N'Rol técnico: cuentas, respaldos y configuración. No ve ni edita notas.', 1);
+DECLARE @RolAlumnoId uniqueidentifier = (SELECT [Id] FROM [seg].[Roles] WHERE [Nombre] = N'Alumno');
+DECLARE @RolDocenteId uniqueidentifier = (SELECT [Id] FROM [seg].[Roles] WHERE [Nombre] = N'Docente');
+DECLARE @RolAdministradorId uniqueidentifier = (SELECT [Id] FROM [seg].[Roles] WHERE [Nombre] = N'Administrador');
+IF @RolAlumnoId IS NULL OR @RolDocenteId IS NULL OR @RolAdministradorId IS NULL
+BEGIN
+	THROW 51100, N'No se encontraron los roles institucionales requeridos.', 1;
+END;
+INSERT INTO [seg].[UsuariosRoles] ([UsuarioId], [RolId], [AsignadoPorUsuarioId], [FechaAsignacionUtc])
+SELECT DISTINCT usuario.[Id], @RolDocenteId, NULL, SYSUTCDATETIME()
+FROM [seg].[Usuarios] AS usuario
+INNER JOIN [aca].[Docentes] AS docente ON docente.[PersonaId] = usuario.[PersonaId]
+WHERE NOT EXISTS (SELECT 1 FROM [seg].[UsuariosRoles] AS asignacion WHERE asignacion.[UsuarioId] = usuario.[Id] AND asignacion.[RolId] = @RolDocenteId);
+INSERT INTO [seg].[UsuariosRoles] ([UsuarioId], [RolId], [AsignadoPorUsuarioId], [FechaAsignacionUtc])
+SELECT DISTINCT usuario.[Id], @RolAlumnoId, NULL, SYSUTCDATETIME()
+FROM [seg].[Usuarios] AS usuario
+INNER JOIN [aca].[Estudiantes] AS estudiante ON estudiante.[PersonaId] = usuario.[PersonaId]
+WHERE NOT EXISTS (SELECT 1 FROM [seg].[UsuariosRoles] AS asignacion WHERE asignacion.[UsuarioId] = usuario.[Id] AND asignacion.[RolId] = @RolAlumnoId);
+DECLARE @DemoPersonaId uniqueidentifier = NEWID();
+DECLARE @DemoUsuarioId uniqueidentifier = NEWID();
+IF EXISTS (SELECT 1 FROM [seg].[Usuarios] WHERE [CodigoInstitucional] = 'DEMO-JCT50' OR [CorreoInstitucional] = N'pruebatello50@gmail.com')
+BEGIN
+	THROW 51101, N'El código o correo de demostración ya está asignado.', 1;
+END;
+IF EXISTS (SELECT 1 FROM [seg].[Personas] WHERE [TipoDocumento] = 'OTR' AND [NumeroDocumento] = 'DEMO-202650')
+BEGIN
+	THROW 51102, N'El documento ficticio de demostración ya está asignado.', 1;
+END;
+INSERT INTO [seg].[Personas] ([Id], [TipoDocumento], [NumeroDocumento], [Nombres], [Apellidos], [FechaNacimiento], [Telefono], [CorreoPersonal], [EstaActivo], [FechaCreacionUtc], [FechaModificacionUtc])
+VALUES (@DemoPersonaId, 'OTR', 'DEMO-202650', N'Usuario de Prueba', N'Demostración Académica', NULL, NULL, N'pruebatello50@gmail.com', 1, SYSUTCDATETIME(), NULL);
+INSERT INTO [seg].[Usuarios] ([Id], [PersonaId], [CodigoInstitucional], [CorreoInstitucional], [PasswordHash], [PasswordSalt], [PasswordAlgoritmo], [PasswordIteraciones], [RequiereCambioPassword], [PasswordCambiadaUtc], [IntentosFallidos], [BloqueadoHastaUtc], [UltimoAccesoUtc], [EstaActivo], [FechaCreacionUtc], [FechaModificacionUtc])
+VALUES (@DemoUsuarioId, @DemoPersonaId, 'DEMO-JCT50', N'pruebatello50@gmail.com', 0x032F0888DBDDF59DE8BDCF9968AEB5B980F0695B7F93012583A1E55BE2291B23, 0xC1CAA8BC7FF2C583DD087DE1F576B2E7E43AFCFFC0EB5A5FCAA2AA1921BF7FCB, 'PBKDF2-HMAC-SHA256', 600000, 1, NULL, 0, NULL, NULL, 1, SYSUTCDATETIME(), NULL);
+INSERT INTO [seg].[UsuariosRoles] ([UsuarioId], [RolId], [AsignadoPorUsuarioId], [FechaAsignacionUtc])
+VALUES (@DemoUsuarioId, @RolAdministradorId, NULL, SYSUTCDATETIME());
+INSERT INTO [sis].[Notificaciones] ([Id], [UsuarioId], [Tipo], [Titulo], [Mensaje], [EntidadTipo], [EntidadId], [EsLeida], [LeidaUtc], [CreadaUtc])
+VALUES (NEWID(), @DemoUsuarioId, 'Sistema', N'Cuenta de demostración lista', N'La cuenta de demostración requiere cambiar la contraseña antes de continuar.', NULL, NULL, 0, NULL, SYSUTCDATETIME());
+INSERT INTO [sis].[PreferenciasNotificacion] ([UsuarioId], [RecibirCorreo], [AlertasAsistencia], [NotasPublicadas], [Solicitudes])
+SELECT usuario.[Id], 0, 1, 1, 1
+FROM [seg].[Usuarios] AS usuario
+WHERE NOT EXISTS (SELECT 1 FROM [sis].[PreferenciasNotificacion] AS preferencia WHERE preferencia.[UsuarioId] = usuario.[Id]);
+INSERT INTO [doc].[Correlativos] ([Tipo], [Anio], [UltimoNumero])
+SELECT tipo.[Nombre], YEAR(SYSUTCDATETIME()), 0
+FROM (VALUES ('Acta'), ('Certificado')) AS tipo ([Nombre])
+WHERE NOT EXISTS (SELECT 1 FROM [doc].[Correlativos] AS correlativo WHERE correlativo.[Tipo] = tipo.[Nombre] AND correlativo.[Anio] = YEAR(SYSUTCDATETIME()));
+IF EXISTS (
+	SELECT 1 FROM [seg].[Usuarios] AS usuario
+	INNER JOIN [seg].[Personas] AS persona ON persona.[Id] = usuario.[PersonaId]
+	WHERE usuario.[EstaActivo] = 1 AND persona.[EstaActivo] = 1
+	AND NOT EXISTS (SELECT 1 FROM [seg].[UsuariosRoles] AS asignacion WHERE asignacion.[UsuarioId] = usuario.[Id])
+)
+BEGIN
+	THROW 51103, N'Hay usuarios activos sin rol asignado.', 1;
+END;
+IF EXISTS (
+	SELECT 1 FROM [seg].[Usuarios] AS usuario
+	INNER JOIN [aca].[Docentes] AS docente ON docente.[PersonaId] = usuario.[PersonaId]
+	WHERE NOT EXISTS (SELECT 1 FROM [seg].[UsuariosRoles] AS asignacion WHERE asignacion.[UsuarioId] = usuario.[Id] AND asignacion.[RolId] = @RolDocenteId)
+)
+BEGIN
+	THROW 51104, N'Hay cuentas docentes sin el rol Docente.', 1;
+END;
+IF EXISTS (
+	SELECT 1 FROM [seg].[Usuarios] AS usuario
+	INNER JOIN [aca].[Estudiantes] AS estudiante ON estudiante.[PersonaId] = usuario.[PersonaId]
+	WHERE NOT EXISTS (SELECT 1 FROM [seg].[UsuariosRoles] AS asignacion WHERE asignacion.[UsuarioId] = usuario.[Id] AND asignacion.[RolId] = @RolAlumnoId)
+)
+BEGIN
+	THROW 51105, N'Hay cuentas de estudiantes sin el rol Alumno.', 1;
+END;
 GO
 ALTER TABLE [aca].[AsignacionesDocentes] WITH CHECK CHECK CONSTRAINT ALL;
 GO

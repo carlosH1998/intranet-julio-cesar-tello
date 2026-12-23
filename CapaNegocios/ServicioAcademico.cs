@@ -12,6 +12,10 @@ namespace CapaNegocios
         private readonly RegistroEvaluacionDatos registroEvaluacionDatos = new RegistroEvaluacionDatos();
         private readonly ParametrosInstitutoNegocios parametrosInstitutoNegocios = new ParametrosInstitutoNegocios();
 
+        // IniciarSesion es un helper simplificado que carece de registro de eventos,
+        // lectura de política PBKDF2 desde BD y bloqueo previo.
+        // Usar ServicioAcceso.AutenticarAsync para autenticación completa.
+        [System.Obsolete("Usar ServicioAcceso.AutenticarAsync para autenticación completa con auditoría y bloqueo.")]
         public UsuarioSesion IniciarSesion(string usuario, string contrasena, string rol)
         {
             if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrEmpty(contrasena) || contrasena.Length > 200 || string.IsNullOrWhiteSpace(rol))
@@ -124,6 +128,11 @@ namespace CapaNegocios
         public void GuardarParametrosInstituto(ParametrosInstituto parametros)
         {
             parametrosInstitutoNegocios.Guardar(parametros);
+        }
+
+        public void GuardarParametrosInstituto(ParametrosInstituto parametros, Guid? usuarioId)
+        {
+            parametrosInstitutoNegocios.Guardar(parametros, usuarioId);
         }
 
         public string ObtenerCodigoEstudiante(Guid usuarioId)

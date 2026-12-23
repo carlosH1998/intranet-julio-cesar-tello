@@ -28,28 +28,34 @@ namespace CapaDatos
                     {
                         reporte.Add(new ReporteGeneral
                         {
-                            MatriculaId = lector.GetGuid(0),
-                            CodigoEstudiante = lector.GetString(1),
-                            Nombres = lector.GetString(2),
-                            Apellidos = lector.GetString(3),
-                            UnidadCodigo = lector.GetString(4),
-                            Unidad = lector.GetString(5),
-                            NotaFinal = lector.IsDBNull(6) ? (decimal?)null : lector.GetDecimal(6),
-                            Faltas = lector.IsDBNull(7) ? (int?)null : lector.GetInt32(7),
-                            EstadoFinal = lector.GetString(8),
-                            ProgramaEstudio = LeerTexto(lector, "ProgramaEstudio", "Programa", "NombrePrograma"),
-                            ModuloCodigo = LeerTexto(lector, "ModuloCodigo", "CodigoModulo"),
-                            ModuloNombre = LeerTexto(lector, "ModuloNombre", "NombreModulo"),
-                            Semestre = LeerEntero(lector, "Semestre"),
-                            Creditos = LeerEntero(lector, "Creditos"),
-                            HorasTotales = LeerEntero(lector, "HorasTotales"),
-                            Docente = LeerTexto(lector, "Docente"),
-                            Seccion = LeerTexto(lector, "Seccion"),
-                            Periodo = LeerTexto(lector, "Periodo"),
-                            AsistenciaDetalle = LeerTexto(lector, "AsistenciaDetalle"),
-                            PorcentajeInasistencia = LeerDecimal(lector, "PorcentajeInasistencia"),
-                            Promedio = LeerDecimal(lector, "Promedio"),
-                            IndicadoresLogro = LeerTexto(lector, "IndicadoresLogro")
+                            // Leer por nombre para que la adición de columnas a la vista
+                            // no desplace silenciosamente los valores (hallazgo auditoría #2)
+                            MatriculaId      = lector.GetGuid(lector.GetOrdinal("MatriculaId")),
+                            CodigoEstudiante = lector.GetString(lector.GetOrdinal("CodigoEstudiante")),
+                            Nombres          = lector.GetString(lector.GetOrdinal("Nombres")),
+                            Apellidos        = lector.GetString(lector.GetOrdinal("Apellidos")),
+                            UnidadCodigo     = lector.GetString(lector.GetOrdinal("UnidadCodigo")),
+                            Unidad           = lector.GetString(lector.GetOrdinal("Unidad")),
+                            NotaFinal        = lector.IsDBNull(lector.GetOrdinal("NotaFinal"))
+                                                   ? (decimal?)null
+                                                   : lector.GetDecimal(lector.GetOrdinal("NotaFinal")),
+                            Faltas           = lector.IsDBNull(lector.GetOrdinal("Faltas"))
+                                                   ? (int?)null
+                                                   : lector.GetInt32(lector.GetOrdinal("Faltas")),
+                            EstadoFinal      = lector.GetString(lector.GetOrdinal("EstadoFinal")),
+                            ProgramaEstudio  = LeerTexto(lector, "ProgramaEstudio", "Programa", "NombrePrograma"),
+                            ModuloCodigo     = LeerTexto(lector, "ModuloCodigo",    "CodigoModulo"),
+                            ModuloNombre     = LeerTexto(lector, "ModuloNombre",    "NombreModulo"),
+                            Semestre         = LeerEntero(lector, "Semestre"),
+                            Creditos         = LeerEntero(lector, "Creditos"),
+                            HorasTotales     = LeerEntero(lector, "HorasTotales"),
+                            Docente          = LeerTexto(lector, "Docente"),
+                            Seccion          = LeerTexto(lector, "Seccion"),
+                            Periodo          = LeerTexto(lector, "Periodo"),
+                            AsistenciaDetalle       = LeerTexto(lector, "AsistenciaDetalle"),
+                            PorcentajeInasistencia  = LeerDecimal(lector, "PorcentajeInasistencia"),
+                            Promedio                = LeerDecimal(lector, "Promedio"),
+                            IndicadoresLogro        = LeerTexto(lector, "IndicadoresLogro")
                         });
                     }
                 }
