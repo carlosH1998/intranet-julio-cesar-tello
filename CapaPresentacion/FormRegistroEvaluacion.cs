@@ -116,11 +116,13 @@ namespace CapaPresentacion
                 return;
             }
 
+            string rutaRdlc = Path.Combine(Application.StartupPath, "RegistroEvaluacion.rdlc");
+
             try
             {
                 using (DataTable tabla = CrearTabla(registros))
                 using (FormVistaPreviaRegistro vista = new FormVistaPreviaRegistro(
-                    Path.Combine(Application.StartupPath, "RegistroEvaluacion.rdlc"),
+                    rutaRdlc,
                     tabla,
                     CrearParametros(registros[0])))
                 {
